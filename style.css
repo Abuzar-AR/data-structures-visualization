@@ -1,0 +1,181 @@
+:root {
+    --bg-main: #f1f5f9;       /* Light background for main area */
+    --bg-sidebar: #0f172a;    /* Dark Sidebar */
+    --primary: #3b82f6;       /* Blue */
+    --text-light: #f8fafc;    /* White text */
+    --text-dark: #1e293b;     /* Dark text */
+    --border: #cbd5e1;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body {
+    background-color: var(--bg-main);
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+}
+
+/* --- SIDEBAR (Fixed Left) --- */
+#sidebar {
+    width: 280px;
+    background-color: var(--bg-sidebar);
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 20px;
+    border-right: 1px solid #334155;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+#sidebar h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: white;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 15px;
+    background: linear-gradient(90deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.control-group label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #94a3b8;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: white;
+    border-radius: 6px;
+    outline: none;
+}
+input:focus, select:focus { border-color: var(--primary); }
+
+.ds-buttons { display: flex; flex-direction: column; gap: 8px; }
+.hidden { display: none !important; }
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #334155;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    text-align: left;
+    padding-left: 15px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.2s;
+    border-left: 3px solid transparent;
+}
+button:hover { background: #475569; padding-left: 20px; border-left-color: var(--primary); }
+
+/* Stats at Bottom of Sidebar */
+#stats-container {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid #334155;
+}
+.stat-item { font-size: 0.85rem; color: #94a3b8; margin-bottom: 5px; }
+.stat-item span { color: var(--primary); font-weight: bold; font-family: 'JetBrains Mono', monospace; }
+
+/* --- MAIN CONTENT (Right) --- */
+#main-content {
+    flex-grow: 1;
+    display: grid;
+    grid-template-rows: 1fr 150px; /* Canvas | Logs */
+    padding: 20px;
+    gap: 20px;
+}
+
+/* --- CANVAS WRAPPER (White Box) --- */
+#canvas-wrapper {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    position: relative; /* Allows floating table inside */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+canvas { display: block; }
+
+/* --- FLOATING DATA MATRIX (Top Right) --- */
+#table-area {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 280px;
+    max-height: 400px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(5px);
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 0; /* Remove padding for flush header */
+    z-index: 100;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#table-area h3 {
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 0.8rem;
+    padding: 10px 15px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+#matrix-output {
+    padding: 10px;
+    overflow-y: auto;
+    font-size: 0.85rem;
+    color: #334155;
+}
+
+/* Table Styling */
+.adj-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.adj-table th { background: #e2e8f0; padding: 6px; color: #334155; }
+.adj-table td { border-bottom: 1px solid #f1f5f9; padding: 6px; text-align: center; }
+.adj-table tr.highlight-row { background: #fef3c7; border-left: 3px solid #f59e0b; }
+
+#path-output {
+    padding: 10px;
+    border-top: 1px solid #e2e8f0;
+    font-family: 'JetBrains Mono';
+    font-size: 0.8rem;
+    color: #10b981; /* Green Text */
+}
+
+/* --- LOG PANEL (Bottom) --- */
+#log-panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+    overflow-y: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: #334155;
+}
+#log-panel h3 {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}

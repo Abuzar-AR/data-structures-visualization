@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoViz Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav id="sidebar">
+        <h1>AlgoViz</h1>
+
+        <div class="control-group">
+            <label for="ds-selector">Data Structure</label>
+            <select id="ds-selector">
+                <option value="linkedlist" selected>Linked List</option>
+                <option value="avl">AVL Tree</option>
+                <option value="heap">Binary Heap</option>
+                <option value="hash">Hash Table</option>
+                <option value="graph">Graph Algorithms</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label>Input Value</label>
+            <input type="number" id="valueInput" placeholder="Enter value..." onkeypress="if(event.key==='Enter') document.querySelector('.ds-buttons:not(.hidden) button').click()">
+        </div>
+
+        <hr style="border-color: #334155; opacity: 0.5; margin: 15px 0;">
+
+        <div id="linkedlist-buttons" class="ds-buttons">
+            <button onclick="insertToList()">+ Insert Node</button>
+            <button onclick="deleteFromList()">- Delete Node</button>
+            <button onclick="clearList()">x Clear List</button>
+        </div>
+
+        <div id="avl-buttons" class="ds-buttons hidden">
+            <button onclick="insertToAVL()">+ Insert Node</button>
+            <button onclick="deleteFromAVL()">- Delete Node</button>
+            <button onclick="clearAVL()">x Clear Tree</button>
+        </div>
+
+        <div id="heap-buttons" class="ds-buttons hidden">
+            <div class="control-group">
+                <label>Heap Type</label>
+                <select id="heapTypeSelector" onchange="toggleHeapType()">
+                    <option value="1">Min Heap</option>
+                    <option value="0">Max Heap</option>
+                </select>
+            </div>
+            <button onclick="insertToHeap()">+ Insert</button>
+            <button onclick="extractRoot()">- Extract Root</button>
+            <button onclick="clearHeap()">x Clear Heap</button>
+        </div>
+
+        <div id="hash-buttons" class="ds-buttons hidden">
+            <button onclick="insertToHash()">+ Insert Key</button>
+            <button onclick="searchHash()">? Search Key</button>
+            <button onclick="clearHash()">x Clear Table</button>
+        </div>
+
+        <div id="graph-buttons" class="ds-buttons hidden">
+            <div class="control-group">
+                <label>Graph Mode</label>
+                <select id="graphTypeSelector" onchange="toggleGraphType()">
+                    <option value="1">Directed</option>
+                    <option value="0">Undirected</option>
+                </select>
+            </div>
+            <button onclick="addGraphNode()">+ Add Node</button>
+            <button onclick="addGraphEdge()">+ Add Edge</button>
+            <button onclick="runBFS()">Run BFS</button>
+            <button onclick="runDFS()">Run DFS</button>
+            <button onclick="runDijkstra()">Run Dijkstra</button>
+            <button onclick="runPrim()">Run Prim</button>
+        </div>
+
+        <div id="stats-container">
+            <div id="linkedlist-state" class="stat-item">List Size: <span id="list-size">0</span></div>
+            <div id="avl-state" class="stat-item hidden">Height: <span id="avl-height">0</span></div>
+            <div id="hash-state" class="stat-item hidden">Load: <span id="load-factor">0%</span></div>
+            <div id="heap-state" class="stat-item hidden">Items: <span id="heap-size">0</span></div>
+            <div id="graph-state" class="stat-item hidden">Nodes: <span id="graph-nodes">0</span></div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        
+        <div id="canvas-wrapper">
+            <canvas id="visualizer" width="900" height="550"></canvas>
+            
+            <div id="table-area" class="hidden">
+                <h3>Data Matrix</h3>
+                <div id="matrix-output">Empty</div>
+                <div id="path-output"></div>
+            </div>
+        </div>
+
+        <div id="log-panel">
+            <h3>Activity Log</h3>
+            <div id="log-message">System Ready. Select a data structure to begin.</div>
+        </div>
+    </main>
+
+    <script>
+        var Module = {
+            onRuntimeInitialized: function() {
+                console.log("Wasm Ready.");
+                if(window.initializeWasm) window.initializeWasm();
+            }
+        };
+    </script>
+    <script src="logic.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
